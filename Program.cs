@@ -40,28 +40,52 @@ ExitApp();
 
 void Action()
 {
+    string currency = EnterCurrency("Введите валюту (RUR, EUR, USD): ");
     double amount = EnterDouble("Введите сумму денег: ");
     int periods = EnterInteger("Введите число периодов: ");
-    //double percent = 0;
+    double percent = 0;
 
-    //if(periods <= 3)
-    //    percent = 2;
-    //else if(periods <= 6)
-    //    percent = 3;
-    //else 
-    //    percent = 5;
-
-    //if(periods > 6)
-    //    percent = 5;
-    //else if(periods > 3)
-    //    percent = 3;
-    //else
-    //    percent = 2;
-
-    double percent = periods <= 3 ? 2 : periods <= 6 ? 3 : 5;
-
+    switch(currency)
+    {
+        case "RUR":
+            if(periods <= 3)
+                percent = 2;
+            else if(periods <= 6)
+                percent = 3;
+            else 
+                percent = 5;
+            break;
+        case "EUR":
+            if(periods <= 3)
+                percent = 3;
+            else if(periods <= 6)
+                percent = 5;
+            else 
+                percent = 7;
+            break;
+        case "USD":
+            if(periods <= 3)
+                percent = 4;
+            else if(periods <= 6)
+                percent = 6;
+            else 
+                percent = 8;
+            break;        
+    }
+    
     double receivedAmount = amount * Math.Pow(1 + percent / 100, periods);
     WriteLine($"Накопленная сумма: {receivedAmount:F0}");
+}
+
+ string EnterCurrency(string prompt)
+{
+    string currency = EnterText(prompt).ToUpper();
+    while(currency != "RUR" && currency != "EUR" && currency != "USD")
+    {      
+        WriteLine("Некорректный ввод валюты.");
+        currency = EnterText(prompt).ToUpper();
+    }
+    return currency;
 }
 
 void WriteTitle(string title)
