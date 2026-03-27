@@ -48,36 +48,26 @@ void Action()
     switch(currency)
     {
         case "RUR":
-            if(periods <= 3)
-                percent = 2;
-            else if(periods <= 6)
-                percent = 3;
-            else 
-                percent = 5;
+            percent = PercentByPeriods(periods, 2, 3, 5);
             break;
         case "EUR":
-            if(periods <= 3)
-                percent = 3;
-            else if(periods <= 6)
-                percent = 5;
-            else 
-                percent = 7;
+            percent = PercentByPeriods(periods, 3, 5, 7);
             break;
         case "USD":
-            if(periods <= 3)
-                percent = 4;
-            else if(periods <= 6)
-                percent = 6;
-            else 
-                percent = 8;
-            break;        
+            percent = PercentByPeriods(periods, 4, 6, 8);
+            break;
     }
     
     double receivedAmount = amount * Math.Pow(1 + percent / 100, periods);
     WriteLine($"Накопленная сумма: {receivedAmount:F0}");
 }
 
- string EnterCurrency(string prompt)
+double PercentByPeriods(int periods, int min, int mid, int max)
+{
+    return periods <= 3 ? min : periods <= 6 ? mid : max;
+}
+
+string EnterCurrency(string prompt)
 {
     string currency = EnterText(prompt).ToUpper();
     while(currency != "RUR" && currency != "EUR" && currency != "USD")
