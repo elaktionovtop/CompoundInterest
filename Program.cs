@@ -44,11 +44,15 @@ void Action()
     int periods = EnterInteger("Введите число периодов: ");
     double percent = EnterDouble("Введите процент за период: ");
 
+    double receivedAmount = amount;
     for(int i = 0; i < periods; i++)
     {
-        amount += amount * percent / 100;
+        receivedAmount += receivedAmount * percent / 100;
     }
-    WriteLine($"Накопленная сумма: {amount:F0}");
+    WriteLine($"Накопленная сумма: {receivedAmount:F0}");
+
+    receivedAmount = amount * Math.Pow(1 + percent / 100, periods);
+    WriteLine($"Накопленная сумма: {receivedAmount:F0}");
 }
 
 void WriteTitle(string title)
