@@ -40,15 +40,15 @@ ExitApp();
 
 void Action()
 {
-    int amount = EnterInteger("Введите сумму денег: ");
+    double amount = EnterDouble("Введите сумму денег: ");
     int periods = EnterInteger("Введите число периодов: ");
     double percent = EnterDouble("Введите процент за период: ");
 
     for(int i = 0; i < periods; i++)
     {
-        amount += (int)(amount * percent / 100);
+        amount += amount * percent / 100;
     }
-    WriteLine($"Накопленная сумма: {amount}");
+    WriteLine($"Накопленная сумма: {amount:F0}");
 }
 
 void WriteTitle(string title)
