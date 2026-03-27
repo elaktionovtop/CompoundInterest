@@ -42,16 +42,25 @@ void Action()
 {
     double amount = EnterDouble("Введите сумму денег: ");
     int periods = EnterInteger("Введите число периодов: ");
-    double percent = EnterDouble("Введите процент за период: ");
+    //double percent = 0;
 
-    double receivedAmount = amount;
-    for(int i = 0; i < periods; i++)
-    {
-        receivedAmount += receivedAmount * percent / 100;
-    }
-    WriteLine($"Накопленная сумма: {receivedAmount:F0}");
+    //if(periods <= 3)
+    //    percent = 2;
+    //else if(periods <= 6)
+    //    percent = 3;
+    //else 
+    //    percent = 5;
 
-    receivedAmount = amount * Math.Pow(1 + percent / 100, periods);
+    //if(periods > 6)
+    //    percent = 5;
+    //else if(periods > 3)
+    //    percent = 3;
+    //else
+    //    percent = 2;
+
+    double percent = periods <= 3 ? 2 : periods <= 6 ? 3 : 5;
+
+    double receivedAmount = amount * Math.Pow(1 + percent / 100, periods);
     WriteLine($"Накопленная сумма: {receivedAmount:F0}");
 }
 
