@@ -1,5 +1,26 @@
 ﻿/*
 C# for Grandchildren: educational console application
+
+Задача: 
+Пользователь вводит значения:
+	сумму денег,
+	процент за период
+	число периодов.
+Программа выдает накопленную сумму.
+
+Услжнение задачи:
+Значение процента не задается,
+а задано в программе и зависит от количества периодов, например
+	до 3 - 2%
+    3 - 6 - 3%
+    свыше 6 - 5%
+
+Еще услжнение задачи:
+Значение процента зависит от срока и валюты, например
+Срок / Валюта			RUR		EUR		UDS
+до 3					 2%		 3%		 4%	
+3 - 6					 3%      5%	     6%
+свыше 6 			     5%      7%	     8%
 */
 
 using static System.Console;
@@ -19,7 +40,15 @@ ExitApp();
 
 void Action()
 {
+    int amount = EnterInteger("Введите сумму денег: ");
+    int periods = EnterInteger("Введите число периодов: ");
+    double percent = EnterDouble("Введите процент за период: ");
 
+    for(int i = 0; i < periods; i++)
+    {
+        amount += (int)(amount * percent / 100);
+    }
+    WriteLine($"Накопленная сумма: {amount}");
 }
 
 void WriteTitle(string title)
